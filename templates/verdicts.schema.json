@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "verdicts",
+  "type": "object",
+  "required": ["tag_audit", "verdicts"],
+  "properties": {
+    "tag_audit": {
+      "type": "object",
+      "required": ["sampled", "mismatches"],
+      "properties": {
+        "sampled": {"type": "integer", "minimum": 0},
+        "mismatches": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["segment_id", "tag", "reason"],
+            "properties": {
+              "segment_id": {"type": "string"},
+              "tag": {"type": "string"},
+              "reason": {"type": "string"}
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "verdicts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["pattern_id", "verdict", "checks"],
+        "properties": {
+          "pattern_id": {"type": "string", "pattern": "^PT-\\d{2,}$"},
+          "verdict": {"enum": ["confirmed", "weakened", "rejected"]},
+          "checks": {
+            "type": "object",
+            "required": ["segments_exist", "notation_ok"],
+            "properties": {
+              "segments_exist": {"type": "boolean"},
+              "recount_reproduced": {"type": ["boolean", "null"]},
+              "counterexample": {"type": ["string", "null"]},
+              "notation_ok": {"type": "boolean"}
+            },
+            "additionalProperties": false
+          },
+          "alternative_explanation": {"type": "string"},
+          "suggested_rewrite": {"type": "string"}
+        },
+        "allOf": [
+          {"if": {"properties": {"verdict": {"const": "weakened"}}}, "then": {"required": ["suggested_rewrite"]}}
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

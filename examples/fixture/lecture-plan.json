@@ -1,0 +1,24 @@
+{
+  "lecture_total_min": 120,
+  "blocks": [
+    {"id": "B-01", "start_min": 0, "end_min": 5, "title": "오프닝: 질문 한 줄 + 세 가지 예고 + 오늘의 결과물",
+     "slot_type": "structure", "source_parts": ["P0", "P1"], "pattern_ids": ["PT-01", "PT-03"], "tags": ["오프닝", "프레임", "질문"]},
+    {"id": "B-02", "start_min": 5, "end_min": 20, "title": "문제 제기 스토리: 쓰고는 있는데 보이지 않는다",
+     "slot_type": "own_story", "source_parts": ["P1"], "pattern_ids": ["PT-02"], "tags": ["문제제기", "스토리"],
+     "fill_with": "presenter_own_case", "use_original_story": false},
+    {"id": "B-03", "start_min": 20, "end_min": 45, "title": "개념 프레임 2개 + 각각 실제 사례",
+     "slot_type": "own_story", "source_parts": ["P1"], "pattern_ids": ["PT-02", "PT-05"], "tags": ["프레임", "스토리", "숫자"],
+     "fill_with": "presenter_own_case", "use_original_story": false},
+    {"id": "B-04", "start_min": 45, "end_min": 50, "title": "휴식",
+     "slot_type": "break", "source_parts": [], "pattern_ids": [], "tags": []},
+    {"id": "B-05", "start_min": 50, "end_min": 70, "title": "대화형 구간: 진행자 질문에 답하는 방식",
+     "slot_type": "dialogue", "source_parts": ["P2"], "pattern_ids": [], "tags": ["질문", "응대"]},
+    {"id": "B-06", "start_min": 70, "end_min": 95, "title": "실습: 1시간 블록을 지금 만들어 보고 공유",
+     "slot_type": "practice", "source_parts": ["P2"], "pattern_ids": [], "tags": ["비유", "핵심"],
+     "deliverable": "참가자가 자기 팀의 1시간 블록을 한 장으로 만들어 공유한다"},
+    {"id": "B-07", "start_min": 95, "end_min": 115, "title": "Q&A: 사전 질문 묶음 + 현장 질문",
+     "slot_type": "qa", "source_parts": ["P3"], "pattern_ids": ["PT-04"], "tags": ["응대", "유보", "솔직"]},
+    {"id": "B-08", "start_min": 115, "end_min": 120, "title": "클로징: 한 문장 + 행동 질문",
+     "slot_type": "closing", "source_parts": ["P4"], "pattern_ids": ["PT-03"], "tags": ["클로징", "핵심", "질문"]}
+  ]
+}

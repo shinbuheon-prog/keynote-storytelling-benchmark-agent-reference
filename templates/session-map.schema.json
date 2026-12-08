@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "session-map",
+  "type": "object",
+  "required": ["total_sec", "lecture_total_min", "parts"],
+  "properties": {
+    "total_sec": {"type": "integer", "minimum": 1},
+    "lecture_total_min": {"type": "integer", "minimum": 1},
+    "parts": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "name", "start", "length_sec", "role", "tag_counts", "lecture_equiv_min"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^P\\d+$"},
+          "name": {"type": "string"},
+          "start": {"type": "string", "pattern": "^\\d{2}:\\d{2}:\\d{2}$"},
+          "length_sec": {"type": "integer", "minimum": 1},
+          "role": {"type": "string"},
+          "tag_counts": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+          "lecture_equiv_min": {"type": "number", "minimum": 0},
+          "adjusted": {"type": "boolean"},
+          "adjust_reason": {"type": "string"}
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

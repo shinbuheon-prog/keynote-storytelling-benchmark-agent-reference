@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "scope",
+  "type": "object",
+  "required": ["title", "source_kind", "language", "total_sec", "speaker_label", "lecture_total_min", "as_of"],
+  "properties": {
+    "title": {"type": "string", "minLength": 1},
+    "source_kind": {"enum": ["fictional", "own", "licensed_transcript", "public_talk_with_attribution"]},
+    "source_attribution": {"type": "string", "description": "fictional/own 이 아니면 필수: 연사·행사·날짜·URL"},
+    "language": {"type": "string"},
+    "translated_from": {"type": "string"},
+    "total_sec": {"type": "integer", "minimum": 1},
+    "speaker_label": {"type": "string"},
+    "lecture_total_min": {"type": "integer", "minimum": 1},
+    "as_of": {"type": "string", "format": "date"},
+    "notes": {"type": "array", "items": {"type": "string"}}
+  },
+  "additionalProperties": false
+}

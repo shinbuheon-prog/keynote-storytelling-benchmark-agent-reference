@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "segment (segments.jsonl 한 줄)",
+  "type": "object",
+  "required": ["id", "ts", "speaker", "part", "tags", "box", "summary", "uncertain"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^S-\\d{3,}$"},
+    "ts": {"type": "string", "pattern": "^\\d{2}:\\d{2}:\\d{2}$"},
+    "speaker": {"enum": ["host", "speaker", "guest", "audience"]},
+    "part": {"type": "string", "pattern": "^P\\d+$"},
+    "tags": {"type": "array", "minItems": 1, "maxItems": 3, "uniqueItems": true, "items": {"type": "string"}},
+    "box": {"type": "boolean", "description": "연사의 실제 경험담·사례 구간"},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 140, "description": "바꿔 쓴 한 문장. 원문 복사 금지"},
+    "figure": {"type": "boolean", "description": "수치가 등장함 (값은 옮기지 않는다)"},
+    "uncertain": {"type": "boolean"}
+  },
+  "additionalProperties": false
+}

@@ -1,0 +1,17 @@
+{
+  "total_sec": 2100,
+  "lecture_total_min": 120,
+  "parts": [
+    {"id": "P0", "name": "사회자 오프닝", "start": "00:00:00", "length_sec": 40, "role": "주제 질문 제시 + 3부 구성 예고",
+     "tag_counts": {"오프닝": 1, "질문": 1, "전환": 1}, "lecture_equiv_min": 2.29},
+    {"id": "P1", "name": "키노트", "start": "00:00:40", "length_sec": 860, "role": "문제 제기 → 개념 프레임 2개 → 사례 → 한 문장 정리",
+     "tag_counts": {"오프닝": 1, "프레임": 4, "문제제기": 1, "스토리": 2, "숫자": 1, "전환": 1, "질문": 1, "핵심": 1},
+     "lecture_equiv_min": 49.13, "adjusted": true, "adjust_reason": "반올림 차이를 가장 긴 파트에 흡수"},
+    {"id": "P2", "name": "대담", "start": "00:15:00", "length_sec": 480, "role": "키노트를 사람 이야기로 풀어내는 대화",
+     "tag_counts": {"전환": 1, "질문": 2, "응대": 2, "비유": 1, "스토리": 1, "숫자": 1}, "lecture_equiv_min": 27.43},
+    {"id": "P3", "name": "Q&A", "start": "00:23:00", "length_sec": 600, "role": "묶은 사전 질문에 답변",
+     "tag_counts": {"질문": 1, "응대": 2, "유보": 1, "솔직": 1, "프레임": 1}, "lecture_equiv_min": 34.29},
+    {"id": "P4", "name": "클로징", "start": "00:33:00", "length_sec": 120, "role": "한 문장 메시지 + 사회자 정리",
+     "tag_counts": {"질문": 2, "클로징": 3, "핵심": 1}, "lecture_equiv_min": 6.86}
+  ]
+}

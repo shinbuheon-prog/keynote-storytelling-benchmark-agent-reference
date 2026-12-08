@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "pattern",
+  "type": "object",
+  "required": ["id", "name", "claim", "segment_ids", "grade", "lecture_use"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^PT-\\d{2,}$"},
+    "name": {"type": "string", "minLength": 1},
+    "claim": {"type": "string", "minLength": 1, "description": "반증 가능한 한 문장. 연사 내심 단정 금지"},
+    "segment_ids": {"type": "array", "minItems": 2, "uniqueItems": true, "items": {"type": "string", "pattern": "^S-\\d{3,}$"}},
+    "grade": {"enum": ["observed", "counted", "inferred"]},
+    "recount": {
+      "type": "object",
+      "required": ["tag", "expected"],
+      "properties": {
+        "tag": {"type": "string"},
+        "expected": {"type": "integer", "minimum": 0},
+        "box_only": {"type": "boolean"}
+      },
+      "additionalProperties": false
+    },
+    "alternative": {"type": "string"},
+    "attribution": {"type": "string", "description": "연사 수치를 담았다면 필수: '연사 발언' 출처"},
+    "lecture_use": {"type": "string", "description": "장치의 위치·형식만. 연사 사례 이식 금지"}
+  },
+  "allOf": [
+    {"if": {"properties": {"grade": {"const": "counted"}}}, "then": {"required": ["recount"]}},
+    {"if": {"properties": {"grade": {"const": "inferred"}}}, "then": {"required": ["alternative"]}}
+  ],
+  "additionalProperties": false
+}

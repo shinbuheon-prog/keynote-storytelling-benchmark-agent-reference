@@ -1,0 +1,20 @@
+{"id":"S-001","ts":"00:00:00","speaker":"host","part":"P0","tags":["오프닝"],"box":false,"summary":"사회자가 환영 인사 후 세션을 세 부분으로 나눠 진행한다고 예고","uncertain":false}
+{"id":"S-002","ts":"00:00:20","speaker":"host","part":"P0","tags":["질문","전환"],"box":false,"summary":"오늘의 주제를 한 줄 질문으로 제시하고 연사에게 넘김","uncertain":false}
+{"id":"S-003","ts":"00:00:40","speaker":"speaker","part":"P1","tags":["오프닝","프레임"],"box":false,"summary":"연사가 오늘 다룰 내용을 세 가지로 미리 지도 그리듯 알려줌","uncertain":false}
+{"id":"S-004","ts":"00:02:00","speaker":"speaker","part":"P1","tags":["문제제기"],"box":false,"summary":"도구는 쓰고 있지만 성과가 눈에 보이지 않는 상황을 문제로 규정","uncertain":false}
+{"id":"S-005","ts":"00:03:30","speaker":"speaker","part":"P1","tags":["프레임"],"box":false,"summary":"첫 번째 개념을 역할 구분이라는 구조로 설명","uncertain":false}
+{"id":"S-006","ts":"00:05:00","speaker":"speaker","part":"P1","tags":["스토리"],"box":true,"summary":"작은 팀이 역할을 나눈 뒤 달라진 점을 경험담으로 소개","uncertain":false}
+{"id":"S-007","ts":"00:07:30","speaker":"speaker","part":"P1","tags":["프레임"],"box":false,"summary":"두 번째 개념을 측정 방식이라는 구조로 설명","uncertain":false}
+{"id":"S-008","ts":"00:09:00","speaker":"speaker","part":"P1","tags":["스토리","숫자"],"box":true,"figure":true,"summary":"측정을 도입한 사례와 그 결과 수치를 경험담으로 소개","uncertain":true}
+{"id":"S-009","ts":"00:11:30","speaker":"speaker","part":"P1","tags":["전환","질문"],"box":false,"summary":"청중에게 자기 팀은 무엇을 재고 있는지 돌아보게 하며 다음 대목으로 넘김","uncertain":false}
+{"id":"S-010","ts":"00:13:30","speaker":"speaker","part":"P1","tags":["핵심","프레임"],"box":false,"summary":"앞서 예고한 세 가지를 같은 구조로 다시 묶어 한 문장으로 정리","uncertain":false}
+{"id":"S-011","ts":"00:15:00","speaker":"host","part":"P2","tags":["전환","질문"],"box":false,"summary":"사회자가 키노트를 사람 이야기로 풀어 보자며 대담으로 전환","uncertain":false}
+{"id":"S-012","ts":"00:16:00","speaker":"speaker","part":"P2","tags":["응대","비유"],"box":false,"summary":"새 도구를 배우는 일을 익숙한 학습 활동에 빗대어 답함","uncertain":false}
+{"id":"S-013","ts":"00:19:00","speaker":"host","part":"P2","tags":["질문"],"box":false,"summary":"변화를 이끄는 사람에게 필요한 조건을 묻는 질문","uncertain":false}
+{"id":"S-014","ts":"00:20:30","speaker":"speaker","part":"P2","tags":["응대","스토리","숫자"],"box":true,"figure":true,"summary":"비전문가 팀원이 처음 도구를 써 본 일화와 시간 변화를 수치로 답함","uncertain":false}
+{"id":"S-015","ts":"00:24:00","speaker":"host","part":"P3","tags":["질문"],"box":false,"summary":"사전에 모은 질문 가운데 규제가 강한 환경의 도입 방법을 묻는 질문","uncertain":false}
+{"id":"S-016","ts":"00:24:20","speaker":"speaker","part":"P3","tags":["응대","유보","솔직"],"box":false,"summary":"일부는 아직 풀리지 않았다고 인정하고 조건을 달아 답함","uncertain":false}
+{"id":"S-017","ts":"00:30:00","speaker":"speaker","part":"P3","tags":["응대","프레임"],"box":false,"summary":"다른 질문에 답하며 위험 수준에 따라 단계를 나누는 구조를 제시","uncertain":false}
+{"id":"S-018","ts":"00:33:00","speaker":"host","part":"P4","tags":["질문","클로징"],"box":false,"summary":"사회자가 오늘 가져갈 한 문장을 연사에게 묻는 마무리 질문","uncertain":false}
+{"id":"S-019","ts":"00:33:40","speaker":"speaker","part":"P4","tags":["클로징","핵심"],"box":false,"summary":"연사가 긴 여정이라는 한 문장 메시지로 마무리","uncertain":false}
+{"id":"S-020","ts":"00:34:20","speaker":"host","part":"P4","tags":["클로징","질문"],"box":false,"summary":"사회자가 세션 첫 질문의 주제를 다시 한 줄 질문으로 닫음","uncertain":false}

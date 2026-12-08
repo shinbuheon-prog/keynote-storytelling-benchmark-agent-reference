@@ -1,0 +1,24 @@
+{
+  "tag_audit": {"sampled": 6, "mismatches": []},
+  "verdicts": [
+    {"pattern_id": "PT-01", "verdict": "confirmed",
+     "checks": {"segments_exist": true, "recount_reproduced": null, "counterexample": null, "notation_ok": true},
+     "alternative_explanation": "행사 형식상 연사에게 정해진 시간이 있어 구조를 먼저 알려야 했을 가능성."},
+    {"pattern_id": "PT-02", "verdict": "confirmed",
+     "checks": {"segments_exist": true, "recount_reproduced": null, "counterexample": null, "notation_ok": true},
+     "alternative_explanation": "사례를 미리 준비해 둔 순서일 뿐 의도적 설계는 아닐 수 있다."},
+    {"pattern_id": "PT-03", "verdict": "confirmed",
+     "checks": {"segments_exist": true, "recount_reproduced": null, "counterexample": null, "notation_ok": true},
+     "alternative_explanation": "사회자의 진행 대본 때문에 생긴 구조일 수 있다."},
+    {"pattern_id": "PT-04", "verdict": "weakened",
+     "checks": {"segments_exist": true, "recount_reproduced": null, "counterexample": null, "notation_ok": false},
+     "alternative_explanation": "시간 부족으로 답을 줄인 것일 수 있어 '신뢰를 높인다'는 효과는 이 자료만으로 확인되지 않는다.",
+     "suggested_rewrite": "Q&A에 아직 풀리지 않았다고 인정하는 대목이 한 번 있다. 신뢰에 미친 효과는 이 자료만으로는 알 수 없다."},
+    {"pattern_id": "PT-05", "verdict": "confirmed",
+     "checks": {"segments_exist": true, "recount_reproduced": true, "counterexample": null, "notation_ok": true},
+     "alternative_explanation": "전사본의 일부만 분석했다면 건수가 달라질 수 있다."},
+    {"pattern_id": "PT-06", "verdict": "rejected",
+     "checks": {"segments_exist": true, "recount_reproduced": false, "counterexample": null, "notation_ok": true},
+     "alternative_explanation": "비유 태그는 전체에서 한 곳(S-012)뿐이라 '반복'으로 볼 수 없다."}
+  ]
+}

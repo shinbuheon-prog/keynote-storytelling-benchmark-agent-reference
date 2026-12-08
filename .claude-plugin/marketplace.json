@@ -1,0 +1,13 @@
+{
+  "name": "keynote-storytelling-benchmark-agent-reference",
+  "owner": {
+    "name": "shinbuheon-prog"
+  },
+  "plugins": [
+    {
+      "name": "keynote-benchmark",
+      "source": "./",
+      "description": "Keynote/talk benchmarking: tag speech devices, map session structure, extract speaking patterns, and convert them into a lecture-block plan."
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+# 전사본 원문·중간 산출물은 절대 커밋하지 않는다
+data/*
+!data/.gitkeep
+!data/README.md
+
+# 인증·환경
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+token*.json
+
+# 로컬 산출물
+lecture-plan.md
+lecture-plan.html
+*.local.*
+.DS_Store
