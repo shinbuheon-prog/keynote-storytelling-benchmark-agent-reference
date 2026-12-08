@@ -20,6 +20,9 @@ def load(p):
 def main():
     d = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "examples" / "fixture"
     scope = load(d / "scope.json")
+    if scope.get("content_kind") == "meeting" or not (d / "lecture-plan.json").exists():
+        print("meeting 자료이거나 lecture-plan.json 이 없다 — 강의 블록 문서는 만들지 않는다 (patterns.json·verdicts.json 이 최종 산출물).")
+        return
     patterns = {p["id"]: p for p in load(d / "patterns.json")}
     vfile = load(d / "verdicts.json")
     plan = load(d / "lecture-plan.json")

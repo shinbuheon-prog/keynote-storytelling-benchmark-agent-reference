@@ -1,0 +1,8 @@
+{"id": "S-001", "ts": "00:00:00", "speaker": "speaker", "part": "P0", "tags": ["오프닝", "프레임"], "box": false, "summary": "司会役が今日の議題を決済手数料の扱いに絞って切り出す", "uncertain": false}
+{"id": "S-002", "ts": "00:00:40", "speaker": "speaker", "part": "P1", "tags": ["숫자"], "box": false, "summary": "現行のカード手数料率を数字で示す", "uncertain": false, "figure": true}
+{"id": "S-003", "ts": "00:01:10", "speaker": "speaker", "part": "P1", "tags": ["질문"], "box": false, "summary": "海外事業者へ切り替えれば手数料が下がるかを尋ねる", "uncertain": false}
+{"id": "S-004", "ts": "00:01:30", "speaker": "speaker", "part": "P1", "tags": ["응대", "유보", "솔직"], "box": false, "summary": "調べてから答えると保留し、まだ数字を持っていないと認める", "uncertain": false}
+{"id": "S-005", "ts": "00:03:00", "speaker": "speaker", "part": "P1", "tags": ["응대"], "box": false, "summary": "カケハシ経由に変えた場合の運用を一般論として説明する", "uncertain": false}
+{"id": "S-006", "ts": "00:05:00", "speaker": "speaker", "part": "P1", "tags": ["문제제기"], "box": false, "summary": "モデル利用料が膨らむ企業が多いという課題を示す。語尾は婉曲だが判断は保留していない", "uncertain": false}
+{"id": "S-007", "ts": "00:07:00", "speaker": "speaker", "part": "P1", "tags": ["응대"], "box": false, "summary": "Kimiなど安価なモデルへの振り分け案を提示する", "uncertain": true}
+{"id": "S-008", "ts": "00:09:30", "speaker": "speaker", "part": "P2", "tags": ["클로징"], "box": false, "summary": "来週までに数字を共有する約束で会を閉じる", "uncertain": false}

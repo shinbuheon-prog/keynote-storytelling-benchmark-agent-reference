@@ -63,8 +63,12 @@ def main():
     smap = load(d / "session-map.json")
     patterns = load(d / "patterns.json")
     vfile = load(d / "verdicts.json")
-    plan = load(d / "lecture-plan.json")
+    plan_path = d / "lecture-plan.json"
     segs = [json.loads(l) for l in (d / "segments.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+    meeting = scope.get("content_kind") == "meeting"
+    plan = load(plan_path) if plan_path.exists() else None
+    if plan is None and not meeting:
+        err("lecture-plan.json 이 없다 (content_kind=meeting 일 때만 생략할 수 있다)")
     vocab_doc = load(TPL / "tags.json")
     vocab = set(vocab_doc["core"]) | set(vocab_doc["extended"])
 
@@ -72,7 +76,8 @@ def main():
     schema_check(scope, "scope.schema.json", "scope")
     schema_check(smap, "session-map.schema.json", "session-map")
     schema_check(vfile, "verdicts.schema.json", "verdicts")
-    schema_check(plan, "lecture-plan.schema.json", "lecture-plan")
+    if plan is not None:
+        schema_check(plan, "lecture-plan.schema.json", "lecture-plan")
     for s in segs:
         schema_check(s, "segment.schema.json", f"segment {s.get('id')}")
     for p in patterns:
@@ -97,7 +102,12 @@ def main():
             err(f"quality: 정상 인식 구간이 {q['coverage_ratio']:.0%} 로 60% 미만 — 분석 중단 (더 나은 전사본이 필요하다)")
         if q["fragment_ratio"] > 0.3:
             err(f"quality: 파편 발화가 {q['fragment_ratio']:.0%} 로 30% 초과 — 분석 중단")
-        if q["diarization"] != "reliable":
+        if q["diarization"] == "partial":
+            if scope.get("content_kind") not in ("meeting", "interview"):
+                err("quality: diarization=partial 은 meeting·interview 에서만 허용된다 (강연은 화자 경계가 구조 지도의 근거)")
+            if q.get("diarization_repairs") is None:
+                err("quality: diarization=partial 인데 diarization_repairs(고친 경계 오류 수)가 없다")
+        elif q["diarization"] != "reliable":
             err("quality: 화자 구분이 신뢰되지 않는다 — 화자(host/speaker) 구분 없이는 구조 지도가 틀린다. 화자 수동 지정 후 override_reason 필요")
 
     # ---- 규칙 0: 출처·권리 ----
@@ -122,6 +132,21 @@ def main():
                 err(f"segment {s['id']}: 어휘 밖 태그 '{tag}'")
         quote_guard(s["summary"], f"segment {s['id']} summary")
 
+    # ---- 규칙 1b: 용어집 — ASR 오인식 표기가 산출물에 남지 않았는가 ----
+    gl = scope.get("glossary", [])
+    for g in gl:
+        if g["heard"] == g["canonical"]:
+            err(f"glossary: '{g['heard']}' 의 heard 와 canonical 이 같다")
+    def gloss_guard(text, label):
+        for g in gl:
+            if isinstance(text, str) and g["heard"] in text:
+                err(f"{label}: ASR 오인식 표기 '{g['heard']}' 가 남아 있다 (→ '{g['canonical']}')")
+    for s_ in segs:
+        gloss_guard(s_["summary"], f"segment {s_['id']} summary")
+    for p_ in patterns:
+        for f in ("name", "claim", "lecture_use"):
+            gloss_guard(p_.get(f), f"pattern {p_['id']} {f}")
+
     # ---- 규칙 2: 세션 지도 ----
     parts = smap["parts"]
     pid = {p["id"]: p for p in parts}
@@ -136,11 +161,18 @@ def main():
         err(f"session-map: 파트 길이 합 {cursor}s != total_sec {smap['total_sec']}s")
     if smap["total_sec"] != scope["total_sec"]:
         err("session-map.total_sec 이 scope.total_sec 과 다르다")
-    if smap["lecture_total_min"] != scope["lecture_total_min"]:
-        err("session-map.lecture_total_min 이 scope 와 다르다")
-    eq = sum(p["lecture_equiv_min"] for p in parts)
-    if abs(eq - smap["lecture_total_min"]) > 0.05:
-        err(f"session-map: lecture_equiv_min 합 {eq:.2f} != {smap['lecture_total_min']}")
+    if meeting:
+        if smap.get("lecture_total_min") or any("lecture_equiv_min" in p for p in parts):
+            err("session-map: meeting 은 강의 환산(lecture_total_min·lecture_equiv_min)을 쓰지 않는다")
+    else:
+        if smap.get("lecture_total_min") != scope.get("lecture_total_min"):
+            err("session-map.lecture_total_min 이 scope 와 다르다")
+        if any("lecture_equiv_min" not in p for p in parts):
+            err("session-map: lecture_equiv_min 이 없는 파트가 있다")
+        else:
+            eq = sum(p["lecture_equiv_min"] for p in parts)
+            if abs(eq - smap["lecture_total_min"]) > 0.05:
+                err(f"session-map: lecture_equiv_min 합 {eq:.2f} != {smap['lecture_total_min']}")
 
     counts = {p["id"]: Counter() for p in parts}
     for s in segs:
@@ -219,8 +251,8 @@ def main():
             err(f"tag_audit: 없는 대목 {m['segment_id']}")
 
     # ---- 규칙 5: 강의 블록 ----
-    blocks = plan["blocks"]
-    if plan["lecture_total_min"] != scope["lecture_total_min"]:
+    blocks = plan["blocks"] if plan else []
+    if plan and plan["lecture_total_min"] != scope.get("lecture_total_min"):
         err("lecture-plan.lecture_total_min 이 scope 와 다르다")
     cur = 0
     for b in blocks:
@@ -249,7 +281,7 @@ def main():
         if b["slot_type"] == "practice" and not b.get("deliverable"):
             err(f"block {b['id']}: practice 블록에 deliverable 이 없다")
         quote_guard(b["title"], f"block {b['id']} title")
-    if cur != plan["lecture_total_min"]:
+    if plan and cur != plan["lecture_total_min"]:
         err(f"lecture-plan: 마지막 블록 끝 {cur}분 != 목표 {plan['lecture_total_min']}분")
 
     if errors:
@@ -258,7 +290,7 @@ def main():
             print(" -", e)
         sys.exit(1)
     note = "" if jsonschema else "  (jsonschema 미설치: 스키마 검사는 건너뜀)"
-    print(f"OK — segments {len(segs)}, patterns {len(patterns)}, blocks {len(blocks)}{note}")
+    print(f"OK — segments {len(segs)}, patterns {len(patterns)}, blocks {len(blocks)}{' (meeting: 강의 블록 설계 생략)' if meeting and plan is None else ''}{note}")
 
 
 if __name__ == "__main__":

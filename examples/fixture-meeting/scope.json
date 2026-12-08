@@ -1,0 +1,33 @@
+{
+ "title": "(架空) 決済手数料を検討する打ち合わせ",
+ "source_kind": "fictional",
+ "language": "ja",
+ "output_language": "ja",
+ "content_kind": "meeting",
+ "contains_personal_data": false,
+ "total_sec": 600,
+ "speaker_label": "参加者全員",
+ "as_of": "2026-12-09",
+ "glossary": [
+  {
+   "heard": "駆け足",
+   "canonical": "カケハシ",
+   "confidence": "sure"
+  },
+  {
+   "heard": "君",
+   "canonical": "Kimi",
+   "confidence": "likely"
+  }
+ ],
+ "quality": {
+  "coverage_ratio": 0.85,
+  "fragment_ratio": 0.11,
+  "diarization": "partial",
+  "diarization_repairs": 3
+ },
+ "notes": [
+  "会議用の動作確認データ(架空)。製品名「カケハシ」は実在の製品とは無関係。",
+  "文の途中で話者が分かれた箇所3件を正規化で結合した(diarization_repairs)。meeting は講義換算と lecture-plan を作らない。"
+ ]
+}

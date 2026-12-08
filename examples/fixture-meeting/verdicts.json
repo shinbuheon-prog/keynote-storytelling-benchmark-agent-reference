@@ -1,0 +1,39 @@
+{
+ "tag_audit": {
+  "sampled": 6,
+  "mismatches": []
+ },
+ "verdicts": [
+  {
+   "pattern_id": "PT-01",
+   "verdict": "confirmed",
+   "checks": {
+    "segments_exist": true,
+    "notation_ok": true,
+    "recount_reproduced": null,
+    "counterexample": null
+   }
+  },
+  {
+   "pattern_id": "PT-02",
+   "verdict": "confirmed",
+   "checks": {
+    "segments_exist": true,
+    "notation_ok": true,
+    "recount_reproduced": true,
+    "counterexample": null
+   }
+  },
+  {
+   "pattern_id": "PT-03",
+   "verdict": "rejected",
+   "checks": {
+    "segments_exist": true,
+    "notation_ok": true,
+    "recount_reproduced": false,
+    "counterexample": null
+   },
+   "alternative_explanation": "S-006の語尾は婉曲で、判断を先送りしていないため留保ではない。留保は一回のみ。"
+  }
+ ]
+}
