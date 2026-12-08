@@ -90,6 +90,16 @@ def main():
         if len(s["summary"]) > lim["summary"]:
             err(f"segment {s['id']}: 요약이 {out_lang} 한도 {lim['summary']}자를 넘는다 (바꿔 쓴 한 문장이어야 한다)")
 
+    # ---- 규칙 0b: 전사본 품질 게이트 ----
+    q = scope.get("quality")
+    if q and not q.get("override_reason"):
+        if q["coverage_ratio"] < 0.6:
+            err(f"quality: 정상 인식 구간이 {q['coverage_ratio']:.0%} 로 60% 미만 — 분석 중단 (더 나은 전사본이 필요하다)")
+        if q["fragment_ratio"] > 0.3:
+            err(f"quality: 파편 발화가 {q['fragment_ratio']:.0%} 로 30% 초과 — 분석 중단")
+        if q["diarization"] != "reliable":
+            err("quality: 화자 구분이 신뢰되지 않는다 — 화자(host/speaker) 구분 없이는 구조 지도가 틀린다. 화자 수동 지정 후 override_reason 필요")
+
     # ---- 규칙 0: 출처·권리 ----
     kind = scope["source_kind"]
     external = kind not in ("fictional", "own")
