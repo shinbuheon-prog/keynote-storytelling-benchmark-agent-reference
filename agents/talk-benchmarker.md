@@ -9,7 +9,7 @@ model: inherit
 
 ## 순서
 
-1. **범위 확정** — `data/scope.json` 을 만든다. 필수: 제목, 출처 종류(`source_kind`), 언어, 총 길이(초), 연사 표기, 목표 강의 길이(분), 기준일. `source_kind` 가 `fictional`·`own` 이 아니면 `source_attribution`(연사·행사·날짜·URL)이 필요하다.
+1. **범위 확정** — `data/scope.json` 을 만든다. 필수: 제목, 출처 종류(`source_kind`), 전사본 언어(`language`), 산출물 언어(`output_language`, 기본 ko), 총 길이(초), 연사 표기, 목표 강의 길이(분), 기준일. `source_kind` 가 `fictional`·`own` 이 아니면 `source_attribution`(연사·행사·날짜·URL)이 필요하다.
 2. **정리** — `normalize-transcript` 스킬. 결과: `data/transcript.normalized.md`.
 3. **태깅** — `transcript-tagger` 에이전트 + `tag-speech-devices` 스킬. 결과: `data/segments.jsonl`.
 4. **구조 지도** — `map-session-structure` 스킬. 결과: `data/session-map.json`.

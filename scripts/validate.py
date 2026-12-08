@@ -45,13 +45,16 @@ def to_sec(ts):
     return h * 3600 + m * 60 + s
 
 
+# 언어별 한도: 글자 수 기준이므로 영어는 단어 밀도가 낮아 더 길게 잡는다.
+LIMITS = {"ko": {"quote": 40, "summary": 140}, "ja": {"quote": 40, "summary": 140}, "en": {"quote": 100, "summary": 280}}
+QUOTE_LIMIT = 40
 QUOTE_RE = re.compile(r"[“\"「『]([^”\"」』]{41,})[”\"」』]")
 
 
 def quote_guard(text, label):
-    """따옴표로 감싼 40자 초과 구간은 원문 복사로 의심한다."""
+    """따옴표로 감싼 구간이 언어별 한도를 넘으면 원문 복사로 의심한다."""
     if isinstance(text, str) and QUOTE_RE.search(text):
-        err(f"{label}: 40자를 넘는 따옴표 구간이 있다 (원문 인용 금지, docs/ATTRIBUTION.md)")
+        err(f"{label}: {QUOTE_LIMIT}자를 넘는 따옴표 구간이 있다 (원문 인용 금지, docs/ATTRIBUTION.md)")
 
 
 def main():
@@ -74,6 +77,18 @@ def main():
         schema_check(s, "segment.schema.json", f"segment {s.get('id')}")
     for p in patterns:
         schema_check(p, "pattern.schema.json", f"pattern {p.get('id')}")
+
+    # ---- 규칙 0a: 언어별 한도 ----
+    global QUOTE_LIMIT, QUOTE_RE
+    out_lang = scope.get("output_language", "ko")
+    if out_lang not in LIMITS:
+        err(f"scope: output_language '{out_lang}' 는 ko/en/ja 중 하나여야 한다")
+    lim = LIMITS.get(out_lang, LIMITS["ko"])
+    QUOTE_LIMIT = lim["quote"]
+    QUOTE_RE = re.compile(r"[“\"「『]([^”\"」』]{%d,})[”\"」』]" % (QUOTE_LIMIT + 1))
+    for s in segs:
+        if len(s["summary"]) > lim["summary"]:
+            err(f"segment {s['id']}: 요약이 {out_lang} 한도 {lim['summary']}자를 넘는다 (바꿔 쓴 한 문장이어야 한다)")
 
     # ---- 규칙 0: 출처·권리 ----
     kind = scope["source_kind"]

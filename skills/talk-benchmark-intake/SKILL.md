@@ -1,6 +1,6 @@
 ---
 name: talk-benchmark-intake
-description: 사용자가 강연·키노트·세미나 전사본을 붙여넣거나 첨부하며 분석·벤치마킹·강의 설계에 쓰고 싶다고 할 때 사용. 출처·권리 상태를 한 번 확인한 뒤 talk-benchmarker 파이프라인을 시작한다.
+description: 사용자가 강연·키노트·세미나 전사본(한국어·영어·일본어 등)을 붙여넣거나 첨부하며 분석·벤치마킹·강의 설계에 쓰고 싶다고 할 때 사용. Use when the user pastes or attaches a talk, keynote or seminar transcript and wants it analyzed, benchmarked or turned into a lecture plan. 講演・基調講演・セミナーの文字起こしを貼り付け、分析・ベンチマーク・講義設計に使いたいとき。출처·권리 상태를 한 번 확인한 뒤 talk-benchmarker 파이프라인을 시작한다.
 ---
 
 # talk-benchmark-intake
@@ -19,6 +19,7 @@ description: 사용자가 강연·키노트·세미나 전사본을 붙여넣거
    - 출처: 연사·행사·날짜·URL (본인 강연이면 "본인")
    - 권리 상태: `own` / `licensed_transcript` / `public_talk_with_attribution` (불명확하면 `public_talk_with_attribution` 로 두고 출처 표기를 필수로 한다)
    - 목표 강의 길이(분). 모르면 120.
+   - 산출물 언어(`output_language`: ko/en/ja). 모르면 사용자가 쓰는 언어. 전사본 언어(`language`)와 달라도 된다.
 3. **총 길이를 확인한다.** 전사본에 시각이 있으면 마지막 시각, 없으면 사용자에게 묻는다. 시각이 전혀 없으면 `[시각 없음]` 모드로 진행하되 구조 지도의 길이 항목은 신뢰할 수 없다고 `scope.json` 의 `notes` 에 적는다.
 4. `data/scope.json` 을 만들고 `talk-benchmarker` 에이전트에 넘긴다.
 5. 끝나면 핵심 패턴 3개, 강의 블록 표, 검증에서 걸러진 항목 수, 산출물 위치만 답한다.
