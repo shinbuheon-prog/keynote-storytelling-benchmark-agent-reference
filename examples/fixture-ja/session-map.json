@@ -1,0 +1,56 @@
+{
+ "total_sec": 720,
+ "lecture_total_min": 60,
+ "parts": [
+  {
+   "id": "P0",
+   "name": "司会オープニング",
+   "start": "00:00:00",
+   "length_sec": 30,
+   "role": "三部構成の予告",
+   "tag_counts": {
+    "오프닝": 1
+   },
+   "lecture_equiv_min": 2.5
+  },
+  {
+   "id": "P1",
+   "name": "本編",
+   "start": "00:00:30",
+   "length_sec": 450,
+   "role": "三つの予告から問題提起と事例へ",
+   "tag_counts": {
+    "오프닝": 1,
+    "프레임": 1,
+    "문제제기": 1,
+    "스토리": 1
+   },
+   "lecture_equiv_min": 37.5
+  },
+  {
+   "id": "P2",
+   "name": "Q&A",
+   "start": "00:08:00",
+   "length_sec": 180,
+   "role": "質問に条件確認と率直な回答で応える",
+   "tag_counts": {
+    "질문": 1,
+    "응대": 2,
+    "유보": 1,
+    "솔직": 1
+   },
+   "lecture_equiv_min": 15
+  },
+  {
+   "id": "P3",
+   "name": "クロージング",
+   "start": "00:11:00",
+   "length_sec": 60,
+   "role": "司会の締め",
+   "tag_counts": {
+    "클로징": 1
+   },
+   "lecture_equiv_min": 5
+  }
+ ]
+}

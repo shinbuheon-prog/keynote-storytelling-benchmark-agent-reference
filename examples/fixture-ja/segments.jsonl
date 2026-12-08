@@ -1,0 +1,8 @@
+{"id": "S-001", "ts": "00:00:00", "speaker": "host", "part": "P0", "tags": ["오프닝"], "box": false, "summary": "司会が三部構成であることを予告して始める", "uncertain": false}
+{"id": "S-002", "ts": "00:00:30", "speaker": "speaker", "part": "P1", "tags": ["오프닝", "프레임"], "box": false, "summary": "登壇者が今日話す内容を三つに分けて先に示す", "uncertain": false}
+{"id": "S-003", "ts": "00:02:00", "speaker": "speaker", "part": "P1", "tags": ["문제제기"], "box": false, "summary": "成果が見えない状況を問題として示す。婉曲表現は使うが答えを保留してはいない", "uncertain": false}
+{"id": "S-004", "ts": "00:04:00", "speaker": "speaker", "part": "P1", "tags": ["스토리"], "box": true, "summary": "役割を分けた自チームの経験を事例として紹介する", "uncertain": false}
+{"id": "S-005", "ts": "00:08:00", "speaker": "host", "part": "P2", "tags": ["질문"], "box": false, "summary": "司会が導入の順番を尋ねる", "uncertain": false}
+{"id": "S-006", "ts": "00:08:20", "speaker": "speaker", "part": "P2", "tags": ["응대", "유보"], "box": false, "summary": "答えを保留し、相手のリスクを聞き返して条件を確かめる", "uncertain": false}
+{"id": "S-007", "ts": "00:10:00", "speaker": "speaker", "part": "P2", "tags": ["응대", "솔직"], "box": false, "summary": "未解決であることを率直に認める", "uncertain": false}
+{"id": "S-008", "ts": "00:11:00", "speaker": "host", "part": "P3", "tags": ["클로징"], "box": false, "summary": "司会が礼を述べ、小さく始めようと呼びかけて締める", "uncertain": false}

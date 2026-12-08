@@ -1,0 +1,82 @@
+{
+ "lecture_total_min": 60,
+ "blocks": [
+  {
+   "id": "B-01",
+   "start_min": 0,
+   "end_min": 5,
+   "title": "冒頭: 三つの予告",
+   "slot_type": "structure",
+   "source_parts": [
+    "P0",
+    "P1"
+   ],
+   "pattern_ids": [
+    "PT-01"
+   ],
+   "tags": [
+    "오프닝",
+    "프레임"
+   ]
+  },
+  {
+   "id": "B-02",
+   "start_min": 5,
+   "end_min": 35,
+   "title": "問題提起と自分の事例",
+   "slot_type": "own_story",
+   "source_parts": [
+    "P1"
+   ],
+   "pattern_ids": [],
+   "tags": [
+    "문제제기",
+    "스토리"
+   ],
+   "fill_with": "presenter_own_case",
+   "use_original_story": false
+  },
+  {
+   "id": "B-03",
+   "start_min": 35,
+   "end_min": 40,
+   "title": "休憩",
+   "slot_type": "break",
+   "source_parts": [],
+   "pattern_ids": [],
+   "tags": []
+  },
+  {
+   "id": "B-04",
+   "start_min": 40,
+   "end_min": 55,
+   "title": "Q&A",
+   "slot_type": "qa",
+   "source_parts": [
+    "P2"
+   ],
+   "pattern_ids": [
+    "PT-02"
+   ],
+   "tags": [
+    "응대",
+    "유보",
+    "솔직"
+   ]
+  },
+  {
+   "id": "B-05",
+   "start_min": 55,
+   "end_min": 60,
+   "title": "クロージング",
+   "slot_type": "closing",
+   "source_parts": [
+    "P3"
+   ],
+   "pattern_ids": [],
+   "tags": [
+    "클로징"
+   ]
+  }
+ ]
+}

@@ -113,6 +113,8 @@ python3 scripts/build_plan.py          # examples/fixture/lecture-plan.sample.md
 python3 scripts/validate.py data       # 실제 실행 결과(data/)를 조립 전에 검증
 ```
 
+일본어 확인용 가상 데이터는 `examples/fixture-ja/` 에 있습니다 (`python3 scripts/validate.py examples/fixture-ja`). 완곡 표현(「かもしれません」)을 `유보`로 잘못 세는 함정을 `PT-03` 반려로 담았습니다.
+
 픽스처에는 확인·약화·반려 판정이 모두 들어 있어 (`PT-04` 약화, `PT-06` 반려) 검증이 설계에 어떻게 반영되는지 볼 수 있습니다.
 
 ### 구조만 복제

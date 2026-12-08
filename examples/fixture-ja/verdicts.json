@@ -1,0 +1,39 @@
+{
+ "tag_audit": {
+  "sampled": 6,
+  "mismatches": []
+ },
+ "verdicts": [
+  {
+   "pattern_id": "PT-01",
+   "verdict": "confirmed",
+   "checks": {
+    "segments_exist": true,
+    "recount_reproduced": null,
+    "counterexample": null,
+    "notation_ok": true
+   }
+  },
+  {
+   "pattern_id": "PT-02",
+   "verdict": "confirmed",
+   "checks": {
+    "segments_exist": true,
+    "recount_reproduced": null,
+    "counterexample": null,
+    "notation_ok": true
+   }
+  },
+  {
+   "pattern_id": "PT-03",
+   "verdict": "rejected",
+   "checks": {
+    "segments_exist": true,
+    "recount_reproduced": false,
+    "counterexample": null,
+    "notation_ok": true
+   },
+   "alternative_explanation": "S-003の「かもしれません」は婉曲であり、答えを保留・聞き返す機能がないため留保ではない。留保は一回のみ。"
+  }
+ ]
+}
