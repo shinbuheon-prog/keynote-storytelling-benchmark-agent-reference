@@ -26,6 +26,7 @@
 │   ├── transcript-tagger.md        # 대목 나누기 + 태그 + 바꿔 쓴 요약
 │   └── tag-verifier.md             # 태그 표본 점검 + 패턴 반증 (분석 추론을 보지 않음)
 ├── skills/
+│   ├── talk-benchmark-intake/      # 전사본을 붙여넣으면 출처·권리 확인 후 파이프라인 시작
 │   ├── normalize-transcript/       # 오탈자·말더듬 정리, [확인 필요] 표시
 │   ├── tag-speech-devices/         # 13개 태그 부여 + references/tag-definitions.md
 │   ├── map-session-structure/      # 파트·길이·역할·태그 분포·강의 환산
@@ -94,6 +95,8 @@
 /plugin marketplace add <owner>/keynote-storytelling-benchmark-agent-reference
 /plugin install keynote-benchmark@keynote-storytelling-benchmark-agent-reference
 ```
+
+전사본을 대화에 붙여넣거나 첨부하면 `talk-benchmark-intake` 스킬이 출처·권리 상태를 한 번 묻고 시작합니다. 명령으로 직접 시작하려면 `/talk-benchmark` 를 씁니다.
 
 필요한 입력은 **전사본 한 편**(`data/inputs/` 에 둠)과 **출처·권리 상태**뿐입니다. 외부 커넥터는 필요 없습니다.
 
